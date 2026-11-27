@@ -183,7 +183,13 @@ def max_chars_for_width(width_px, scale):
 
 
 def check_fits(label, text, scale, max_width_px):
-    """Verify a caption line's rendered width stays within its box."""
+    """Verify a caption line's rendered width stays within its box.
+
+    This is the layout safety net called by verify_all_captions_fit()
+    before any pixels are drawn: it turns a too-long caption into an
+    immediate, descriptive AssertionError instead of silently
+    overflowing a card at render time.
+    """
     limit = max_chars_for_width(max_width_px, scale)
     if len(text) > limit:
         raise AssertionError(
